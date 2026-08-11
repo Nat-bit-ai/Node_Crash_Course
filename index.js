@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const app = express();
-const Product = require('./models/product-model');
+const Product = require('./models/product-model.js');
 
 
 
@@ -16,13 +16,40 @@ app.get('/', (req, res) => {
 
 app.post('/api/products', async (req, res) => {
     try{
-        const Product = await Product.create(req.body);
-        res.status(201).json(Product); 
+        const product = await Product.create(req.body);
+        res.status(201).json(product); 
     } catch (error) {
         res.status(500).json({ error: error.message });
     }
 });
 
+app.get('/api/products', async (req, res) => {
+    try {
+        const products = await Product.find();  
+        res.status(200).json(products);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+app.get('/api/products/:id', async (req, res) => {
+    try {
+        const {id} = req.params;
+        const product = await Product.findById(req.params.id);
+        res.status(200).json(product);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
+
+app.delete('/api/products/:id', async (req, res) => {
+    try {
+        const product = await Product.findByIdAndDelete(req.params.id);
+        res.status(200).json(product);
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+});
 
 mongoose.connect('mongodb://nathy:226600@ac-60lw9o5-shard-00-00.q3la7kf.mongodb.net:27017,ac-60lw9o5-shard-00-01.q3la7kf.mongodb.net:27017,ac-60lw9o5-shard-00-02.q3la7kf.mongodb.net:27017/?ssl=true&replicaSet=atlas-10yzl5-shard-0&authSource=admin&appName=Cluster0')
   .then(() => {
