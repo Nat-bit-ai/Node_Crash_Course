@@ -5,7 +5,8 @@ const Product = require('./models/product-model.js');
 
 
 
-app.use(express.json()); // Middleware to parse JSON request bodies
+app.use(express.json());
+app.use(express.urlencoded({ extended: true })); // Middleware to parse URL-encoded request bodies
 
 
 const PORT = 3000;
@@ -58,7 +59,7 @@ app.put('/api/products/:id', async (req, res) => {
 
 app.delete('/api/products/:id', async (req,res) => {
     try{
-        const {id} = req.parms;
+        const {id} = req.params;
         const product = await Product.findByIdAndDelete(id);
         if(!product){
             return res.status(404).json({error: 'Product not found'});
