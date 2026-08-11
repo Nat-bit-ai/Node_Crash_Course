@@ -1,12 +1,36 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const app = express();
+const Product = require('./models/product-model');
 
-app.listen(3000, () => {
-  console.log('Server is running on port 3000');
-});
+
+
+app.use(express.json()); // Middleware to parse JSON request bodies
+
+
+const PORT = 3000;
 
 app.get('/', (req, res) => {
-  res.send('Hello, World!');
+  res.send('Hello, World! suii');
+});
+
+app.post('/api/products', async (req, res) => {
+    try{
+        const Product = await Product.create(req.body);
+        res.status(201).json(Product); 
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
 });
 
 
+mongoose.connect('mongodb://nathy:226600@ac-60lw9o5-shard-00-00.q3la7kf.mongodb.net:27017,ac-60lw9o5-shard-00-01.q3la7kf.mongodb.net:27017,ac-60lw9o5-shard-00-02.q3la7kf.mongodb.net:27017/?ssl=true&replicaSet=atlas-10yzl5-shard-0&authSource=admin&appName=Cluster0')
+  .then(() => {
+    console.log('Connected to MongoDB');
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Error connecting to MongoDB:', err.message);
+  });
